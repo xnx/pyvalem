@@ -213,33 +213,13 @@ the notation can be checked against.
 .. _spec/tests: https://github.com/xnx/pyvalem/tree/main/spec/tests
 
 
-For Developers:
-===============
-After cloning or forking the project from its GitHub_ page, install ``pyvalem`` in
-editable mode into a clean virtual environment, together with its development
-dependencies (this needs pip 25.1 or later):
+Contributing:
+=============
+Questions, bug reports and pull requests are welcome: `CONTRIBUTING.md`_
+describes how to get support, report problems, set up a development environment
+and run the tests.
 
-.. code-block:: bash
-
-    python3 -m pip install -e . --group dev
-
-The tests can then be executed by running (from the project root directory)
-
-.. code-block:: bash
-
-    pytest
-
-The package metadata and all of its dependencies are declared in ``pyproject.toml``.
-
-Docstrings in the project adhere to the numpydoc_ styling.
-The project code is linted and formatted by ruff_ (installed with the ``dev``
-group). Before submitting a pull request, run
-
-.. code-block:: bash
-
-    ruff check
-    ruff format
-
+.. _CONTRIBUTING.md: https://github.com/xnx/pyvalem/blob/main/CONTRIBUTING.md
 
 Licence:
 ========
@@ -251,7 +231,4 @@ holders, Christian Hill and Martin Haničinec, also license them under the
 Apache License, Version 2.0.
 
 
-.. _GitHub: https://github.com/xnx/pyvalem
 .. _PyPI: https://pypi.org/project/pyvalem/
-.. _numpydoc: https://numpydoc.readthedocs.io/en/latest/format.html
-.. _ruff: https://docs.astral.sh/ruff/

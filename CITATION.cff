@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use PyValem, please cite it using the metadata in this file."
+type: software
+title: PyValem
+abstract: >-
+  PyValem is a Python package that parses a plain-text notation for atomic and
+  molecular species, their quantum states and the reactions between them. It
+  validates them, derives the quantities that the notation encodes, writes each
+  in a canonical form, and produces HTML and LaTeX for display.
+authors:
+  - given-names: Christian
+    family-names: Hill
+    orcid: "https://orcid.org/0000-0001-6604-0126"
+    affiliation: University College London
+version: 3.1.0
+date-released: 2026-11-23
+license: Apache-2.0
+repository-code: "https://github.com/xnx/pyvalem"
+url: "https://pyvalem.readthedocs.io/"
+keywords:
+  - atomic physics
+  - molecular physics
+  - spectroscopy
+  - plasma physics
+  - chemical formula
+  - quantum state
+  - notation
