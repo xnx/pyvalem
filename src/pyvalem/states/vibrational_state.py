@@ -58,7 +58,7 @@ class VibrationalStateValidationError(VibrationalStateError, StateValidationErro
 
 class VibrationalState(State):
     def __init__(self, state_str):
-        self.state_str = state_str
+        super().__init__(state_str)
         self.v = None
         self.polyatomic = None
         self.terms = None

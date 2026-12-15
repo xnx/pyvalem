@@ -58,7 +58,7 @@ class RacahSymbol(State):
     """
 
     def __init__(self, state_str):
-        self.state_str = state_str
+        super().__init__(state_str)
         self.principal = None
         self.orbital = None
         self.parent_rot = None

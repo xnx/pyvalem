@@ -15,6 +15,8 @@ from pyvalem import (
     states,
 )
 
+from .state_types import state_types
+
 
 class ExceptionHierarchyTest(unittest.TestCase):
     def test_common_base(self):
@@ -50,15 +52,8 @@ class ExceptionHierarchyTest(unittest.TestCase):
         )
 
     def test_non_string_input(self):
-        classes = (
-            Formula,
-            StatefulSpecies,
-            Reaction,
-            states.AtomicConfiguration,
-            states.AtomicTermSymbol,
-            states.KeyValuePair,
-            states.VibrationalState,
-        )
+        # Every state type makes this check by calling State.__init__ first.
+        classes = (Formula, StatefulSpecies, Reaction, *state_types())
         for cls in classes:
             for value in (None, 3, ["H"]):
                 with self.subTest(cls=cls.__name__, value=value):

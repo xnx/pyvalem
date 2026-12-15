@@ -23,7 +23,7 @@ class KeyValuePair(State):
     multiple_allowed = True
 
     def __init__(self, state_str):
-        self.state_str = None
+        super().__init__(state_str)
         self.key = None
         self.value = None
         self._parse_state(state_str)

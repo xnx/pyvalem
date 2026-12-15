@@ -32,7 +32,7 @@ class RotationalStateError(StateParseError):
 
 class RotationalState(State):
     def __init__(self, state_str):
-        self.state_str = None
+        super().__init__(state_str)
         self.J = None
         self._parse_state(state_str)
 

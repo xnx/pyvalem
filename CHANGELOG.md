@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.1 (unreleased)
+
+### Fixed
+
+- Since 2.9.0, states, and the species and reactions that contain them,
+  couldn't be copied or pickled: `copy.copy`, `copy.deepcopy` and `pickle`
+  raised `TypeError`, and pickles made by earlier versions couldn't be loaded.
+  Reported, and first fixed, by bielsnohr (#13, #14).
+
 ## 3.1.0 (23 November 2026)
 
 PyValem is now licensed under the Apache License, Version 2.0, instead of the

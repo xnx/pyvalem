@@ -186,7 +186,7 @@ class AltDiatomicMolecularOrbital(DiatomicMolecularOrbital):
 
 class DiatomicMolecularConfiguration(State):
     def __init__(self, state_str):
-        self.state_str = state_str
+        super().__init__(state_str)
         self.orbitals = []
         self._parse_state(state_str)
 

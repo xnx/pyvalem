@@ -49,7 +49,7 @@ class J1K_LK_CouplingValidationError(J1K_LK_CouplingError, StateValidationError)
 
 class J1K_LK_Coupling(State):
     def __init__(self, state_str):
-        self.state_str = state_str
+        super().__init__(state_str)
         self.Smult = None
         self.K = None
         self.J = None
