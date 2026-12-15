@@ -19,7 +19,7 @@ class GenericExcitedStateError(StateParseError):
 
 class GenericExcitedState(State):
     def __init__(self, state_str):
-        self.state_str = state_str
+        super().__init__(state_str)
         self.int_n = None
         self._parse_state(state_str)
 

@@ -266,6 +266,7 @@ class AtomicConfiguration(State):
     """
 
     def __init__(self, state_str):
+        super().__init__(state_str)
         self.state_str = self._contract_to_noble_gas_config(state_str)
         self.orbitals = []
         self.noble_gas_config = None

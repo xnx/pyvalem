@@ -39,24 +39,30 @@ class StateValidationError(StateParseError):
 class State(ABC):
     multiple_allowed = False
 
-    def __new__(cls, state_str, *args, **kwargs):
+    def __init__(self, state_str):
+        """Check that the state is created from a str, and store the str.
+
+        Every subclass must call this first in its own ``__init__``. The check
+        is made here, not in ``__new__``, because ``copy`` and ``pickle``
+        create objects by calling ``__new__`` without arguments.
+
+        Parameters
+        ----------
+        state_str : str
+            The string to parse into the state.
+
+        Raises
+        ------
+        TypeError
+            If `state_str` is not a str.
+        """
         if not isinstance(state_str, str):
             raise TypeError(
                 "{} must be created from a str, not {}".format(
-                    cls.__name__, type(state_str).__name__
+                    type(self).__name__, type(state_str).__name__
                 )
             )
-        return super().__new__(cls)
-
-    def __getnewargs__(self):
-        """Arguments for ``__new__``, for the copy and pickle protocols.
-
-        Concrete :class:`State` subclasses validate in ``__new__`` that they
-        are created from a ``str``, making that argument required. This hook
-        supplies it to ``copy`` and ``pickle`` so that state objects can be
-        copied and pickled.
-        """
-        return (self.state_str,)
+        self.state_str = state_str
 
     @property
     def html(self):

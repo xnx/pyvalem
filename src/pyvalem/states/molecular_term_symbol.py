@@ -214,7 +214,7 @@ class MolecularTermSymbolValidationError(
 
 class MolecularTermSymbol(State):
     def __init__(self, state_str):
-        self.state_str = state_str
+        super().__init__(state_str)
         self.Smult = None
         self.S = None
         self.irrep = None

@@ -49,7 +49,7 @@ class J1J2_CouplingValidationError(J1J2_CouplingError, StateValidationError):
 
 class J1J2_Coupling(State):
     def __init__(self, state_str):
-        self.state_str = state_str
+        super().__init__(state_str)
         self.J1 = None
         self.J2 = None
         self.parity = None

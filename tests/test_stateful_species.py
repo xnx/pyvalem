@@ -166,8 +166,7 @@ class StatefulSpeciesTest(unittest.TestCase):
         _ = StatefulSpecies("Bi 5d4.6s(6D)31d (1/2,3/2)o_2")
 
     def test_copy_and_pickle(self):
-        # StatefulSpecies.__new__ requires a positional state_str; without a
-        # __getnewargs__ hook, copy and pickle can't supply it.
+        # Copying and pickling were broken by 2.9.0 (#13).
         ss1 = StatefulSpecies("CrH 1sigma2.2sigma1.1pi4.3sigma1; 6SIGMA+")
         self.assertEqual(copy.deepcopy(ss1), ss1)
         self.assertIsNot(copy.deepcopy(ss1), ss1)

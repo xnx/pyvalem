@@ -38,7 +38,7 @@ class CompoundLSCouplingValidationError(CompoundLSCouplingError, StateValidation
 
 class CompoundLSCoupling(State):
     def __init__(self, state_str):
-        self.state_str = state_str
+        super().__init__(state_str)
         self.atomic_configurations = []
         self.terms = []
         self._parse_state(self.state_str)

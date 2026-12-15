@@ -97,8 +97,7 @@ class AtomicTermSymbolTest(unittest.TestCase):
                 self.assertRaises(AtomicTermSymbolValidationError, AtomicTermSymbol, s)
 
     def test_copy_and_pickle(self):
-        # State.__new__ requires a positional state_str; without a
-        # __getnewargs__ hook, copy and pickle can't supply it.
+        # Copying and pickling were broken by 2.9.0 (#13).
         a0 = AtomicTermSymbol("2P_1/2")
         self.assertEqual(copy.deepcopy(a0), a0)
         self.assertIsNot(copy.deepcopy(a0), a0)
